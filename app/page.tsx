@@ -15,7 +15,6 @@ import {
   CALIFORNIA_FOREVER_DOMAIN,
   californiaForeverHeadings,
 } from "@/lib/california-forever-headings";
-import { marketStats } from "@/lib/site-config";
 import AgentPhoto from "@/components/sections/AgentPhoto";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -155,16 +154,16 @@ export default async function Home() {
             <div className="text-center mb-10">
               <div className="mb-4 flex justify-center"><AgentPhoto size="sm" /></div>
               <h2 className="text-3xl font-bold mb-3">
-                {config.neighborhood} Real Estate Market
+                Henderson Market, November 2026
               </h2>
-              <p className="text-slate-400">Figures from {marketStats.lastUpdated}</p>
+              <p className="text-slate-400">Henderson, all residential · Source: Rechat market data, November 2026</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               {[
-                { value: marketStats.lasVegas.medianPriceFormatted, label: "Median Price", sub: marketStats.lasVegas.yearOverYearChange + " YoY" },
-                { value: String(marketStats.lasVegas.daysOnMarket), label: "Avg Days on Market", sub: "" },
-                { value: marketStats.lasVegas.activeListings.toLocaleString("en-US"), label: "Active Listings", sub: "" },
-                { value: String(marketStats.lasVegas.inventoryMonths), label: "Months Inventory", sub: "" },
+                { value: "$472,375", label: "Median Sale Price", sub: "Down 6.5% from a year ago" },
+                { value: "238", label: "Homes Sold in November", sub: "Down 22.2% from a year ago" },
+                { value: "37", label: "Days on Market", sub: "32 days a year ago" },
+                { value: "98.4%", label: "Sale-to-List Price", sub: "" },
               ].map(({ value, label, sub }) => (
                 <div key={label} className="text-center">
                   <div className="text-4xl font-bold text-blue-400 mb-1">{value}</div>
